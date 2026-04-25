@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangkok — The Ultimate Travel Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d4a853;
+    --gold-light: #f0c97a;
+    --gold-dim: rgba(212,168,83,0.15);
+    --crimson: #c0392b;
+    --jade: #1a7a5e;
+    --jade-light: #22a07a;
+    --sky: #2980b9;
+    --bg: #0c0a07;
+    --bg2: #13100c;
+    --bg3: #1c1812;
+    --surface: #211d16;
+    --surface2: #2a2519;
+    --text: #f0e8d8;
+    --text-dim: rgba(240,232,216,0.55);
+    --text-faint: rgba(240,232,216,0.25);
+    --border: rgba(212,168,83,0.18);
+    --border-dim: rgba(240,232,216,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 80%, rgba(212,168,83,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(192,57,43,0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #0c0a07 0%, #1a1208 50%, #0c0a07 100%);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(212,168,83,0.04) 59px, rgba(212,168,83,0.04) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(212,168,83,0.04) 59px, rgba(212,168,83,0.04) 60px);
+    opacity: 0.5;
+  }
+
+  .hero-ornament {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,168,83,0.08);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    animation: spin 60s linear infinite;
+  }
+  .hero-ornament::before {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,168,83,0.05);
+  }
+  .hero-ornament::after {
+    content: '';
+    position: absolute;
+    inset: 80px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,168,83,0.04);
+  }
+
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    max-width: 480px;
+    margin: 1.5rem auto 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .hero-tags {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    color: var(--text-dim);
+    background: rgba(212,168,83,0.05);
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .hero-tag:hover {
+    background: var(--gold-dim);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.2s;
+  }
+
+  .scroll-hint span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.6; }
+    50% { transform: scaleY(1.3); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(12,10,7,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 52px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    margin-right: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.4rem 0.85rem;
+    border-radius: 0.25rem;
+    white-space: nowrap;
+    transition: all 0.25s;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--gold);
+    background: var(--gold-dim);
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 6rem 2rem;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 120px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section-desc {
+    color: var(--text-dim);
+    max-width: 580px;
+    font-size: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .time-card {
+    background: var(--surface);
+    border: 1px solid var(--border-dim);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: all 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .time-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--card-accent, var(--gold));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .time-card:hover {
+    border-color: var(--border);
+    background: var(--surface2);
+    transform: translateX(4px);
+  }
+  .time-card:hover::before { opacity: 1; }
+
+  .time-card-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .time-card-body { flex: 1; }
+
+  .time-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .time-card-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .time-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+
+  .chip {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 1rem;
+    border: 1px solid;
+    line-height: 1.4;
+  }
+  .chip-gold { color: var(--gold); border-color: rgba(212,168,83,0.35); background: rgba(212,168,83,0.06); }
+  .chip-jade { color: var(--jade-light); border-color: rgba(34,160,122,0.35); background: rgba(34,160,122,0.06); }
+  .chip-crimson { color: #e87070; border-color: rgba(192,57,43,0.35); background: rgba(192,57,43,0.06); }
+  .chip-sky { color: #6db3e0; border-color: rgba(41,128,185,0.35); background: rgba(41,128,185,0.06); }
+
+  /* ── ATTRACTIONS GRID ── */
+
+  .attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .attr-card {
+    background: var(--surface);
+    border: 1px solid var(--border-dim);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .attr-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(212,168,83,0.1);
+  }
+  .attr-card.hidden { display: none; }
+
+  .attr-card-header {
+    padding: 1.5rem 1.5rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .attr-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .attr-card-meta { flex: 1; }
+
+  .attr-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
+    color: var(--text);
+  }
+
+  .attr-area {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .attr-card-body {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+
+  .attr-desc {
+    font-size: 0.875rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .attr-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .attr-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+  }
+
+  /* ── SHOPPING ── */
+  #shopping { background: var(--bg2); }
+
+  .mall-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .mall-card {
+    background: var(--surface);
+    border: 1px solid var(--border-dim);
+    border-radius: 0.875rem;
+    padding: 1.25rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .mall-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, var(--card-glow, rgba(212,168,83,0.06)) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .mall-card:hover {
+    border-color: rgba(212,168,83,0.4);
+    transform: translateY(-3px);
+  }
+
+  .mall-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--text-faint);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .mall-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .mall-vibe {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .mall-desc {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+
+  /* ── TIPS / ESSENTIALS GRID ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border-dim);
+    border-radius: 0.875rem;
+    padding: 1.25rem;
+    transition: border-color 0.25s;
+  }
+  .tip-card:hover { border-color: var(--border); }
+
+  .tip-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tip-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .tip-text {
+    font-size: 0.825rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border-dim);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-size: 0.825rem;
+    color: var(--text-faint);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sources {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+  }
+
+  /* ── 7-DAY ITINERARY ── */
+  .itin-tab-btn {
+    flex: 1;
+    padding: 0.8rem 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    border-left: 1px solid var(--border);
+  }
+  .itin-tab-btn:first-child { border-left: none; }
+  .itin-tab-btn:hover { color: var(--gold); background: var(--gold-dim); }
+  .itin-tab-btn.active { background: var(--gold); color: #0c0a07; font-weight: 700; }
+  .itin-panel { display: none; }
+  .itin-panel.active { display: block; }
+  .itin-day-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+  .itin-day-label { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
+  .itin-day-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; line-height: 1.15; color: var(--text); }
+  .itin-day-title em { color: var(--gold); font-style: italic; }
+  .itin-zone-badge { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.4rem 0.85rem; border-radius: 1rem; border: 1px solid; white-space: nowrap; align-self: flex-start; margin-top: 0.3rem; }
+  .itin-note { font-size: 0.875rem; color: var(--text-dim); background: var(--surface); border-left: 3px solid var(--gold); padding: 0.85rem 1.1rem; border-radius: 0 0.5rem 0.5rem 0; margin-bottom: 1.75rem; line-height: 1.6; }
+  .itin-timeline { display: flex; flex-direction: column; }
+  .itin-block { display: grid; grid-template-columns: 64px 1fr; gap: 0 1.25rem; position: relative; }
+  .itin-block::before { content: ''; position: absolute; left: 64px; top: 20px; bottom: -1px; width: 1px; background: var(--border-dim); z-index: 0; }
+  .itin-block:last-child::before { display: none; }
+  .itin-time { font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.06em; color: var(--gold); text-align: right; padding-top: 1rem; line-height: 1; }
+  .itin-card { background: var(--surface); border: 1px solid var(--border-dim); border-radius: 0.75rem; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; display: flex; gap: 0.85rem; align-items: flex-start; transition: border-color 0.2s, transform 0.2s; position: relative; z-index: 1; }
+  .itin-card:hover { border-color: rgba(212,168,83,0.3); transform: translateX(3px); }
+  .itin-icon { font-size: 1.2rem; flex-shrink: 0; line-height: 1; margin-top: 0.1rem; }
+  .itin-body { flex: 1; }
+  .itin-name { font-family: 'Playfair Display', serif; font-size: 0.975rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+  .itin-desc { font-size: 0.825rem; color: var(--text-dim); line-height: 1.55; margin-bottom: 0.4rem; }
+  @media (max-width: 640px) { .itin-block { grid-template-columns: 52px 1fr; } .itin-day-title { font-size: 1.3rem; } .itin-zone-badge { display: none; } }
+
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .two-col { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 640px) {
+    .attractions-grid { grid-template-columns: 1fr; }
+    .mall-list { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+  }
+
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .attractions-grid { grid-template-columns: 1fr; }
+    .mall-list { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Your Ultimate Travel Guide · 2026</p>
+    <h1 class="hero-title">Bang<em>kok</em></h1>
+    <p class="hero-subtitle">City of Angels — where gilded temples meet neon night markets, rooftop bars overlook gilded rivers, and every street corner hides a culinary adventure.</p>
+    <div class="hero-tags">
+      <a class="hero-tag" href="#todo">Things To Do</a>
+      <a class="hero-tag" href="#attractions">Temples & Attractions</a>
+      <a class="hero-tag" href="#shopping">Malls</a>
+      <a class="hero-tag" href="#cafes">Cafés & Bars</a>
+      <a class="hero-tag" href="#food">Food</a>
+      <a class="hero-tag" href="#stay">Where to Stay</a>
+      <a class="hero-tag" href="#itinerary">7-Day Itinerary</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <span class="nav-logo">BKK</span>
+    <a class="nav-link" href="#todo">To Do</a>
+    <a class="nav-link" href="#attractions">Attractions</a>
+    <a class="nav-link" href="#shopping">Malls</a>
+    <a class="nav-link" href="#markets">Markets</a>
+    <a class="nav-link" href="#cafes">Cafés & Bars</a>
+    <a class="nav-link" href="#food">Food</a>
+    <a class="nav-link" href="#essentials">Essentials</a>
+    <a class="nav-link" href="#stay">Where to Stay</a>
+    <a class="nav-link" href="#itinerary">7-Day Plan</a>
+  </div>
+</nav>
+
+<!-- TO DO -->
+<section id="todo" style="background:var(--bg2)">
+  <div class="container">
+    <p class="section-eyebrow">Experiences</p>
+    <h2 class="section-title">Things <em>To Do</em></h2>
+    <p class="section-desc">Unmissable activities and experiences — from river cruises to Muay Thai fights and hidden photospots.</p>
+    <div class="attractions-grid">
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(41,128,185,0.12)">🛳️</div>
+          <div class="attr-card-meta"><div class="attr-name">Chao Phraya Dinner Cruise</div><div class="attr-area">Princess Cruise · Evening</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Sail the Chao Phraya by night aboard the Princess Cruise — gilded temple lights reflecting on the river, live music, and a Thai buffet dinner. Book in advance. Best done on a clear evening.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-sky">River</span><span class="chip chip-gold">Evening</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.12)">🛺</div>
+          <div class="attr-card-meta"><div class="attr-name">Tuk Tuk Ride</div><div class="attr-area">City-wide</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">An essential Bangkok rite of passage. Negotiate a price before you get in — ฿50–100 for short hops. Exhilarating, chaotic and fun. Best around the old town near Grand Palace / Wat Arun.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-gold">Classic</span><span class="chip chip-crimson">Must-Do</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.15)">🌅</div>
+          <div class="attr-card-meta"><div class="attr-name">Big Buddha Sunset Photospot</div><div class="attr-area">Evening · Golden Hour</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Head to the Big Buddha at golden hour for a stunning silhouette shot against the sunset sky. One of Bangkok's most photogenic evening spots — go 30 mins before sunset for the best light.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-gold">📸 Photospot</span><span class="chip chip-sky">Sunset</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card" style="border-color:rgba(212,168,83,0.3)">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.18)">📷</div>
+          <div class="attr-card-meta"><div class="attr-name">Hua Mak Station Photospot</div><div class="attr-area">Yellow Line · Exit 11</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">A hidden gem for train photographers. Stand at Exit 11 of Hua Mak station on the Yellow Line between 5–6pm — three trains converge for an incredible symmetrical shot. Totally free.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-gold">⭐ Insider Tip</span><span class="chip chip-jade">5–6pm only</span><span class="chip chip-sky">3 Trains</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(41,128,185,0.12)">🚤</div>
+          <div class="attr-card-meta"><div class="attr-name">Longtail Boat Ride</div><div class="attr-area">Bangkok Canals (Khlongs)</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Hire a longtail to explore Bangkok's hidden canal network — stilt houses, floating shrines and a slower city invisible from street level. A genuinely memorable way to spend a morning.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-sky">Canal</span><span class="chip chip-jade">Hidden Bangkok</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(161,139,250,0.15)">🔮</div>
+          <div class="attr-card-meta"><div class="attr-name">Space Time Cube</div><div class="attr-area">Bangkok</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">An immersive, mind-bending experience blending art, light and spatial illusions. One of Bangkok's most unique and shareable installations — perfect for a rainy afternoon or creative afternoon off temples.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-crimson">Unique</span><span class="chip chip-gold">Instagrammable</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(192,57,43,0.12)">🥊</div>
+          <div class="attr-card-meta"><div class="attr-name">Muay Thai Fight Night</div><div class="attr-area">Rajadamnern Stadium</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Rajadamnern is Bangkok's most historic Muay Thai venue — electric atmosphere, ringside seats, and passionate local crowds. Fight nights run several times a week. Book tickets via Klook.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-crimson">Fight Night</span><span class="chip chip-gold">Cultural</span></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ATTRACTIONS -->
+<section id="attractions" style="background:var(--bg)">
+  <div class="container">
+    <p class="section-eyebrow">Temples & Sights</p>
+    <h2 class="section-title">Places <em>To Visit</em></h2>
+    <p class="section-desc">From glittering royal temples to dragon towers an hour from the city — Bangkok's essential sights.</p>
+    <div class="attractions-grid">
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.12)">🎨</div>
+          <div class="attr-card-meta"><div class="attr-name">Talat Noi Art Street</div><div class="attr-area">Old Town · Song Wat Road</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Crumbling Chinese shophouses covered in murals, shrine alleyways, and the legendary 32 Bar (chocolate bar) hidden inside. Pair with Song Wat Road for Bangkok's most atmospheric neighbourhood walk.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-jade">32 Bar</span><span class="chip chip-gold">Photography</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(34,160,122,0.12)">🌳</div>
+          <div class="attr-card-meta"><div class="attr-name">Lumpini Park</div><div class="attr-area">Silom</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Bangkok's finest green lung — a lake, paddleboats, jogging paths and giant water monitor lizards sunbathing on the banks. Go early morning or late afternoon. Completely free entry.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-jade">Free</span><span class="chip chip-sky">Lake + Wildlife</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.12)">🌸</div>
+          <div class="attr-card-meta"><div class="attr-name">ICP Flower Market + Asiatique</div><div class="attr-area">Yodpiman · Charoen Krung</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Bangkok's famous 24-hour flower market overflows with orchids and marigolds. Nearby Asiatique RiverFront has the Bangkok Flyer (giant Ferris wheel), Jurassic Park area, food and shopping all in one riverside complex.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-jade">24hr</span><span class="chip chip-sky">Bangkok Flyer</span><span class="chip chip-gold">Riverside</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(41,128,185,0.12)">🏙️</div>
+          <div class="attr-card-meta"><div class="attr-name">Mahanakhon Rooftop Skywalk</div><div class="attr-area">Silom / Sathorn</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Bangkok's tallest building at 314m — the glass-floored skywalk offers vertiginous city views. The i-tilt experience angles you out over the edge. Book ahead online to skip queues.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-sky">314m High</span><span class="chip chip-crimson">Thrilling</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(192,57,43,0.12)">🍸</div>
+          <div class="attr-card-meta"><div class="attr-name">Lebua Rooftop Sky Bar</div><div class="attr-area">Silom · State Tower</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">The bar from The Hangover Part II — 63 floors open-air above the Chao Phraya. Smart casual dress code enforced. Pricey drinks but the 360° panorama at night is worth every baht.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-crimson">Hangover 2</span><span class="chip chip-gold">Luxury</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.15)">🐘</div>
+          <div class="attr-card-meta"><div class="attr-name">Erawan Museum</div><div class="attr-area">Samut Prakan</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">A colossal three-headed elephant houses three floors of Thai cosmological art. Don't skip the surrounding garden — beautiful sculpted grounds, koi ponds and ornamental pavilions.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-gold">Giant Elephant</span><span class="chip chip-jade">+ Garden</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(161,139,250,0.12)">🏯</div>
+          <div class="attr-card-meta"><div class="attr-name">Ancient City (Mueang Boran)</div><div class="attr-area">Samut Prakan</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">An open-air museum spanning 200 acres — Thailand's greatest temples recreated at near-full scale. Hire a bike or golf cart to explore. Genuinely jaw-dropping and under-visited by tourists.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-crimson">Half Day</span><span class="chip chip-gold">Unmissable</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.12)">🌅</div>
+          <div class="attr-card-meta"><div class="attr-name">Wat Arun — Temple of Dawn</div><div class="attr-area">Chao Phraya Riverside</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">The porcelain-encrusted Temple of Dawn. Catch sunset views of Wat Arun from the Wat Pho pier opposite — one of Bangkok's most beautiful vantage points. Also see the gold reclining Buddha at Wat Pho nearby.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-gold">Sunset View</span><span class="chip chip-sky">Wat Pho Pier</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.12)">⛰️</div>
+          <div class="attr-card-meta"><div class="attr-name">The Golden Mount</div><div class="attr-area">Banglamphu</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">A gilded chedi perched atop a man-made hill — climb the circular staircase for sweeping old-Bangkok rooftop views. Often skipped by tourists, which means it's refreshingly calm.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-jade">Hidden Gem</span><span class="chip chip-gold">City Views</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.15)">🛕</div>
+          <div class="attr-card-meta"><div class="attr-name">The Grand Palace</div><div class="attr-area">Rattanakosin Island</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Bangkok's absolute must — the glittering complex of royal halls and the Emerald Buddha (Wat Phra Kaew) inside. Arrive before 9am to beat crowds. Shoulders and knees must be covered.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-gold">Must-See</span><span class="chip chip-crimson">Dress Code</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(34,160,122,0.12)">🏛️</div>
+          <div class="attr-card-meta"><div class="attr-name">Wat Pak Nam</div><div class="attr-area">Phasi Charoen</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Home to a monumental 69-metre green Buddha statue visible for miles. The nearby Hidden Bangkok Café (also known as Wat Khuan Jan) has one of the best elevated views of the temple and its surroundings.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-jade">Giant Buddha</span><span class="chip chip-sky">Café View</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card" style="border-color:rgba(212,168,83,0.25)">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(161,139,250,0.15)">🪞</div>
+          <div class="attr-card-meta"><div class="attr-name">Wat Phutta Phromyan — Mirror Temple</div><div class="attr-area">100km from city · Bang Khla</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">A stunning mirror-clad temple that creates infinite reflections — truly unlike anything else in Thailand. Combine with the Bang Khla Floating Market nearby for a full day trip out of the city.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-gold">⭐ Day Trip</span><span class="chip chip-crimson">100km</span><span class="chip chip-jade">+ Floating Market</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card" style="border-color:rgba(212,168,83,0.25)">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(192,57,43,0.12)">🐉</div>
+          <div class="attr-card-meta"><div class="attr-name">Wat Sam Phran — Dragon Temple</div><div class="attr-area">38km from city</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">An 80-metre tower completely wrapped in a giant dragon's body — climb up through the dragon's coils to the top. One of Thailand's most surreal and photogenic temples. Worth the 38km trip.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-gold">⭐ Day Trip</span><span class="chip chip-crimson">38km</span><span class="chip chip-sky">Dragon Climb</span></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SHOPPING -->
+<section id="shopping" style="background:var(--bg2)">
+  <div class="container">
+    <p class="section-eyebrow">Retail</p>
+    <h2 class="section-title">Malls & <em>Shopping</em></h2>
+    <p class="section-desc">Bangkok has some of Asia's finest malls — from budget bazaars to luxury flagships. All well connected by BTS.</p>
+    <div class="mall-list">
+      <div class="mall-card" style="--card-glow:rgba(212,168,83,0.08)">
+        <div class="mall-rank">01</div><div class="mall-name">Central Embassy Mall</div>
+        <div class="mall-vibe">Luxury · Open House Bookstore</div>
+        <div class="mall-desc">Home to Open House — a stunning bookstore with food stalls and a rooftop city view terrace. Also one of Bangkok's most architecturally impressive mall interiors. Don't miss it.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(41,128,185,0.07)">
+        <div class="mall-rank">02</div><div class="mall-name">ICONSIAM</div>
+        <div class="mall-vibe">Luxury · Riverside · SookSiam</div>
+        <div class="mall-desc">Bangkok's most spectacular mall on the Chao Phraya. Head inside to SookSiam — a full indoor floating market showcasing local food and crafts from all 77 Thai provinces.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(34,160,122,0.07)">
+        <div class="mall-rank">03</div><div class="mall-name">EmSphere</div>
+        <div class="mall-vibe">Lifestyle · DJI Store Here</div>
+        <div class="mall-desc">Newest of the EM District trio — dramatic open-air atrium, curated F&B, and the Bangkok DJI flagship store for drone enthusiasts. Easy BTS access at Phrom Phong.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(212,168,83,0.07)">
+        <div class="mall-rank">04</div><div class="mall-name">Em Quartier</div>
+        <div class="mall-vibe">Luxury · Waterfall Escalator</div>
+        <div class="mall-desc">The spiral waterfall escalator is iconic. The Helix Quartier rooftop food spiral has dozens of excellent restaurants. Connected to Emporium next door via walkway.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(161,139,250,0.07)">
+        <div class="mall-rank">05</div><div class="mall-name">Emporium</div>
+        <div class="mall-vibe">Classic Luxury · Phrom Phong</div>
+        <div class="mall-desc">The original Sukhumvit luxury mall — quieter and more relaxed than its newer neighbours. Great supermarket in the basement and solid mid-to-luxury brand selection.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(212,168,83,0.07)">
+        <div class="mall-rank">06</div><div class="mall-name">Terminal 21</div>
+        <div class="mall-vibe">Themed · Fun · Budget Food Court</div>
+        <div class="mall-desc">Every floor is a different world city (Tokyo, London, Paris, Istanbul...). The basement food court is one of Bangkok's best value lunch spots. Easy at Asok BTS/MRT interchange.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(41,128,185,0.07)">
+        <div class="mall-rank">07</div><div class="mall-name">Gaysorn Amarin</div>
+        <div class="mall-vibe">Boutique Luxury · Ratchaprasong</div>
+        <div class="mall-desc">Upscale boutique mall at the Erawan Shrine intersection. Less crowded than Siam Paragon with a more curated selection of international designer brands and a good food court.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(212,168,83,0.06)">
+        <div class="mall-rank">08</div><div class="mall-name">Platinum Mall + Surroundings</div>
+        <div class="mall-vibe">Wholesale Fashion · Budget</div>
+        <div class="mall-desc">Where Bangkok's boutique owners source their stock. Seven floors of wholesale fashion at low prices — best for buying in multiples. The surrounding Pratunam area is equally good for budget clothing.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(34,160,122,0.06)">
+        <div class="mall-rank">09</div><div class="mall-name">Central World</div>
+        <div class="mall-vibe">Massive · Central · Groove District</div>
+        <div class="mall-desc">One of Southeast Asia's largest urban malls. The Groove outdoor entertainment district attached is great for evening drinks and dining. Essential during Songkran festival.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(212,168,83,0.07)">
+        <div class="mall-rank">10</div><div class="mall-name">Dusit Central Park</div>
+        <div class="mall-vibe">New · Parkside Food Hall · Michelin</div>
+        <div class="mall-desc">Bangkok's most exciting new development opposite Lumphini Park. The Parkside Food Hall features 17 Michelin-star chef eats under one roof. Stunning geometric architecture and rooftop park.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(161,139,250,0.06)">
+        <div class="mall-rank">11</div><div class="mall-name">Siam Square One</div>
+        <div class="mall-vibe">Youth · Street Fashion · Indie</div>
+        <div class="mall-desc">Bangkok's youth fashion hub adjacent to Siam station. Independent boutiques, bubble tea, K-pop merchandise and street style. Great for discovering emerging Thai fashion labels.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(212,168,83,0.06)">
+        <div class="mall-rank">12</div><div class="mall-name">Siam Paragon</div>
+        <div class="mall-vibe">Prestige · Ocean World Aquarium</div>
+        <div class="mall-desc">Bangkok's prestige anchor — luxury brands, a supercar dealership and Ocean World Bangkok in the basement. Connected to Central World and MBK via elevated walkway.</div>
+      </div>
+      <div class="mall-card" style="--card-glow:rgba(192,57,43,0.06)">
+        <div class="mall-rank">13</div><div class="mall-name">MBK Shopping Mall</div>
+        <div class="mall-vibe">Budget · Electronics · Souvenirs</div>
+        <div class="mall-desc">The original Bangkok bargain maze — electronics, SIM cards, phone accessories, knock-around clothes and souvenirs. Great for picking up travel essentials at street-market prices indoors.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETS -->
+<section id="markets" style="background:var(--bg)">
+  <div class="container">
+    <p class="section-eyebrow">Open Air</p>
+    <h2 class="section-title">Open <em>Markets</em></h2>
+    <p class="section-desc">Bangkok's best street markets — from retro night bazaars to the world's largest weekend market.</p>
+    <div class="attractions-grid">
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.12)">🚗</div>
+          <div class="attr-card-meta"><div class="attr-name">Srinagarindra Night Market</div><div class="attr-area">On Nut</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Bangkok's most atmospheric night market — vintage cars, neon signs, antique stalls, old-school memorabilia and retro Thai aesthetics everywhere. Incredible for photography. Go after 6pm.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-gold">Retro</span><span class="chip chip-crimson">📸 Neon Signs</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(161,139,250,0.12)">🎪</div>
+          <div class="attr-card-meta"><div class="attr-name">Jood Fair Night Market</div><div class="attr-area">Ratchadaphisek</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">A well-curated night market with vintage shopping, independent food stalls, live music and a great atmosphere. Popular with younger Bangkok locals and a good alternative to Chatuchak.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-jade">Vintage</span><span class="chip chip-sky">Live Music</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(192,57,43,0.12)">🎒</div>
+          <div class="attr-card-meta"><div class="attr-name">Khao San Road</div><div class="attr-area">Banglamphu</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">The world's most famous backpacker strip — bucket cocktails, pad thai carts, fire performers and a global crowd. Go once for the experience. Loud, chaotic and exactly as advertised.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-crimson">Nightlife</span><span class="chip chip-gold">Backpacker</span></div></div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(34,160,122,0.12)">🛒</div>
+          <div class="attr-card-meta"><div class="attr-name">Chatuchak Weekend Market</div><div class="attr-area">Mo Chit · Weekends Only</div></div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">One of the world's largest markets — 15,000 stalls, 35 acres. Vintage clothing, rare orchids, antiques, street food, ceramics and art. Come Saturday or Sunday morning before the heat and crowds.</p>
+          <div class="attr-footer"><div class="time-card-tags"><span class="chip chip-jade">Sat + Sun</span><span class="chip chip-gold">15,000 Stalls</span></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAFES & BARS -->
+<section id="cafes" style="background:var(--bg2)">
+  <div class="container">
+    <p class="section-eyebrow">Coffee & Cocktails</p>
+    <h2 class="section-title">Cafés <em>& Bars</em></h2>
+    <p class="section-desc">Bangkok's café scene is extraordinary — from temple-view rooftops to forest hideaways and skyline cocktail bars.</p>
+
+    <div class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2rem">
+
+      <div>
+        <p class="section-eyebrow" style="margin-bottom:1rem">☕ Cafés</p>
+        <div style="display:flex;flex-direction:column;gap:0.75rem">
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">🌿</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Sarnise Cafe</div>
+              <div class="time-card-desc">A beloved Bangkok café known for its lush greenery, excellent specialty coffee and photogenic interiors. A go-to for slow mornings.</div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#22a07a">
+            <div class="time-card-icon">📸</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Hidden Bangkok</div>
+              <div class="time-card-desc">Elevated café with a stunning view of Wat Pak Nam's giant green Buddha. Also known as Wat Khuan Jan — one of Bangkok's best kept secrets.</div>
+              <div class="time-card-tags"><span class="chip chip-jade">Temple View</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">🌸</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Floral Cafe</div>
+              <div class="time-card-desc">Right next to the ICP Flower Market — surrounded by blooms, with incredible floral arrangements and a dreamy, romantic atmosphere.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Next to ICP Market</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#2980b9">
+            <div class="time-card-icon">🌺</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Taiwan-Thai Cafe</div>
+              <div class="time-card-desc">Sit in a beautiful tropical garden with Taiwanese-Thai fusion drinks and snacks. Serene, shaded and great for escaping the midday heat.</div>
+              <div class="time-card-tags"><span class="chip chip-sky">Garden Seating</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#fb923c">
+            <div class="time-card-icon">🌆</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Howlers</div>
+              <div class="time-card-desc">Opposite ICONSIAM — great skyline and river views, casual atmosphere and excellent drinks. Perfect for a pre-dinner sunset spot.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Opp. ICONSIAM</span><span class="chip chip-sky">Skyline View</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#a78bfa">
+            <div class="time-card-icon">🎨</div>
+            <div class="time-card-body">
+              <div class="time-card-name">After The Rain Coffee & Gallery</div>
+              <div class="time-card-desc">A specialty coffee shop doubling as an art gallery. Rotating exhibitions, excellent pour-overs and a creative crowd.</div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#34d399">
+            <div class="time-card-icon">🌳</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Bubble in the Forest Cafe</div>
+              <div class="time-card-desc">Set inside a lush green space with transparent bubble domes for seating. Enormously Instagrammable and genuinely charming.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <p class="section-eyebrow" style="margin-bottom:1rem">🍸 Bars & Rooftops</p>
+        <div style="display:flex;flex-direction:column;gap:0.75rem">
+
+          <div class="time-card" style="--card-accent:#c0392b">
+            <div class="time-card-icon">🌿</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Tichuca Rooftop</div>
+              <div class="time-card-desc">A spectacular jungle-themed rooftop bar — tropical plants cascading over the edge, excellent cocktails and panoramic Bangkok views. One of the city's most beautiful rooftops.</div>
+              <div class="time-card-tags"><span class="chip chip-jade">Jungle Theme</span><span class="chip chip-crimson">Rooftop</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">🌴</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Tulum Skybar</div>
+              <div class="time-card-desc">Boho-chic rooftop bar inspired by Tulum, Mexico — rattan furniture, ambient lighting, city panoramas and tropical cocktails. Popular for sundowners.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Boho Vibes</span><span class="chip chip-sky">Skyline</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#a78bfa">
+            <div class="time-card-icon">🌙</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Opium</div>
+              <div class="time-card-desc">A sophisticated riverside bar and restaurant with a moody, atmospheric interior. Strong cocktail programme and excellent river views from the terrace.</div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#2980b9">
+            <div class="time-card-icon">📚</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Pickwick Chronicles</div>
+              <div class="time-card-desc">A literary-themed speakeasy bar — think leather armchairs, bookshelves and exceptional craft cocktails. A welcome retreat from Bangkok's more frenetic nightlife spots.</div>
+              <div class="time-card-tags"><span class="chip chip-sky">Speakeasy</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section id="food" style="background:var(--bg)">
+  <div class="container">
+    <p class="section-eyebrow">Eat Well</p>
+    <h2 class="section-title">Where to <em>Eat</em></h2>
+    <p class="section-desc">From Michelin-starred bowls to iconic street carts and must-try dishes — Bangkok is one of the world's great food cities.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem" class="two-col">
+
+      <div>
+        <p class="section-eyebrow" style="margin-bottom:1rem">🍜 Restaurants</p>
+        <div style="display:flex;flex-direction:column;gap:0.6rem">
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">⭐</div>
+            <div class="time-card-body">
+              <div class="time-card-name">26 Braised Beef</div>
+              <div class="time-card-desc">Michelin-starred beef noodle soup — rich, slow-braised broth that locals queue hours for. Order the beef brisket bowl.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span></div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#e87070">
+            <div class="time-card-icon">🏮</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Chinatown Street Food</div>
+              <div class="time-card-desc">Yaowarat Road by night — oyster omelettes, BBQ seafood, roast duck, and mango sticky rice from neon-lit street carts.</div>
+              <div class="time-card-tags"><span class="chip chip-crimson">Street Food</span></div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#2980b9">
+            <div class="time-card-icon">🍲</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Pranakorn Noodle</div>
+              <div class="time-card-desc">Tiny portions by design — order 5–6 different types to try everything. Old-school Bangkok noodle bar with serious local character.</div>
+              <div class="time-card-tags"><span class="chip chip-sky">Order Multiple</span></div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#a78bfa">
+            <div class="time-card-icon">🥟</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Din Tai Fung</div>
+              <div class="time-card-desc">The legendary Taiwanese dumpling chain — Bangkok's outpost is excellent. Xiao long bao, dan dan noodles, and fried rice. Queue early.</div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#34d399">
+            <div class="time-card-icon">🍽️</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Goji Kitchen + Bar</div>
+              <div class="time-card-desc">International buffet at the Bangkok Marriott — one of Bangkok's best hotel buffets with live cooking stations and an enormous selection.</div>
+              <div class="time-card-tags"><span class="chip chip-jade">Buffet</span></div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">🌿</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Phedmark (Mark Wiens' Restaurant)</div>
+              <div class="time-card-desc">The Bangkok restaurant of YouTube food legend Mark Wiens — bold, authentic Thai flavours with fiery curries and fragrant rice dishes.</div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">⭐</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Jai Fai</div>
+              <div class="time-card-desc">Bangkok's most famous street food cook — a Michelin-starred wok wizard known for crab omelette and drunken noodles. Book weeks ahead or queue at 5am.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span><span class="chip chip-crimson">Book Ahead</span></div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#2980b9">
+            <div class="time-card-icon">🚌</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Double Decker Bus Food Tour</div>
+              <div class="time-card-desc">A guided open-top bus tour stopping at Bangkok's best street food spots. Great way to eat your way through the city with context and no navigation stress.</div>
+              <div class="time-card-tags"><span class="chip chip-sky">Guided</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-eyebrow" style="margin-bottom:1rem">🍚 Iconic Spots</p>
+        <div style="display:flex;flex-direction:column;gap:0.6rem">
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">🥭</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Mae Varee — Mango Sticky Rice</div>
+              <div class="time-card-desc">Bangkok's most iconic mango sticky rice stall on Thong Lo. Perfect ratio of glutinous rice, coconut cream and ripe mango. Queue and it's worth every minute.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Legendary</span></div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#e8a830">
+            <div class="time-card-icon">🥭</div>
+            <div class="time-card-body">
+              <div class="time-card-name">K Panich — Mango Sticky Rice</div>
+              <div class="time-card-desc">The Chinatown rival to Mae Varee — equally revered, slightly less queue. Try both and decide your champion.</div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#34d399">
+            <div class="time-card-icon">🍗</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Go-Ang's Hainanese Chicken Rice</div>
+              <div class="time-card-desc">A Bangkok institution — poached chicken over fragrant rice with ginger sauce. Simple, perfect and Michelin-recommended. Opens early, closes when sold out.</div>
+              <div class="time-card-tags"><span class="chip chip-jade">Opens Early</span></div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#a78bfa">
+            <div class="time-card-icon">🍝</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Ann Guay Tier Kua Gai</div>
+              <div class="time-card-desc">Fried flat rice noodles with chicken — a Bangkok street food specialty. Ann's version is dry-wok charred to perfection with a smoky wok hei finish.</div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">⭐</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Kuay Jup Mr Joe</div>
+              <div class="time-card-desc">Michelin-starred guay jub — crispy pork with rice noodles in a rich peppery broth. Order without offal if you prefer. One of Bangkok's most satisfying bowls.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span><span class="chip chip-jade">Try w/o Offal</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">⭐</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Sweet Bee Thai Pancake</div>
+              <div class="time-card-desc">Michelin-starred Thai kanom krok coconut pancakes — crispy outside, creamy inside. A street food classic elevated to its absolute best.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">⭐</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Nai Ngieb Noodles</div>
+              <div class="time-card-desc">Michelin-starred noodle shop with fish ball soup — air-conditioned, clean, and extremely popular with locals. A rare combination of comfort and quality.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span><span class="chip chip-sky">AC Inside</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">⭐</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Chai Phochana</div>
+              <div class="time-card-desc">Michelin-starred seafood institution — famous for crab dishes and whole fresh fish. An old-school Bangkok canteen that does things perfectly.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span><span class="chip chip-sky">Crab + Seafood</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">⭐</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Kor Panit's Sticky Rice</div>
+              <div class="time-card-desc">Michelin-starred sticky rice specialist — the definitive version in Bangkok. Simple, perfectly steamed glutinous rice served with accompaniments. Queue early.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span><span class="chip chip-crimson">Queue Early</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">⭐</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Nhong Rim Klong</div>
+              <div class="time-card-desc">Michelin-starred riverside seafood — fresh crab, tiger prawns and shellfish cooked simply with garlic and chilli. Plastic chairs, paper tablecloths, extraordinary food.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span><span class="chip chip-jade">Riverside</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">⭐</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Kaeng Pa</div>
+              <div class="time-card-desc">Michelin-starred jungle curry specialist — the boldest, spiciest Thai curry style, cooked without coconut milk. Deeply aromatic and fiery. For adventurous palates.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span><span class="chip chip-crimson">Very Spicy</span></div>
+            </div>
+          </div>
+
+          <div class="time-card" style="--card-accent:#d4a853">
+            <div class="time-card-icon">⭐</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Somsak Claypot Crab</div>
+              <div class="time-card-desc">Michelin-starred claypot crab — whole mud crabs slow-cooked in a clay pot with glass noodles, ginger and soy. A Bangkok seafood icon. Book ahead.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span><span class="chip chip-sky">Claypot Crab</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Must Eat -->
+    <p class="section-eyebrow" style="margin-bottom:1.25rem">🍽️ Must-Eat Dishes</p>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-icon">🥭</div><div class="tip-title">Mango Sticky Rice</div><div class="tip-text">Khao niao mamuang — ripe mango with glutinous coconut rice. The essential Bangkok sweet. Non-negotiable.</div></div>
+      <div class="tip-card"><div class="tip-icon">🍜</div><div class="tip-title">Pad Thai</div><div class="tip-text">Stir-fried rice noodles with egg, bean sprouts, peanuts and lime. Order from a street cart, not a tourist restaurant.</div></div>
+      <div class="tip-card"><div class="tip-icon">🐊</div><div class="tip-title">Crocodile</div><div class="tip-text">Yes, crocodile meat is on Bangkok menus — grilled, fried or in soup. Mild and tender. Worth trying at least once.</div></div>
+      <div class="tip-card"><div class="tip-icon">🧋</div><div class="tip-title">Thai Milk Tea</div><div class="tip-text">Cha yen — intensely orange, sweet, creamy and served over ice. Available everywhere for ฿25–40. Addictive.</div></div>
+      <div class="tip-card"><div class="tip-icon">🍗</div><div class="tip-title">Hainanese Chicken Rice</div><div class="tip-text">Khao man gai — poached chicken on fragrant stock-cooked rice with ginger sauce. Bangkok's most comforting meal.</div></div>
+      <div class="tip-card"><div class="tip-icon">🦐</div><div class="tip-title">Tom Yum Goong</div><div class="tip-text">The iconic hot and sour prawn soup — lemongrass, galangal, lime and chilli. Get it with fresh river prawns.</div></div>
+      <div class="tip-card"><div class="tip-icon">🍛</div><div class="tip-title">Khao Soi</div><div class="tip-text">Northern Thai curry noodle soup — crispy and soft noodles in a rich coconut-curry broth. Technically Chiang Mai but found all over Bangkok.</div></div>
+      <div class="tip-card"><div class="tip-icon">🌶️</div><div class="tip-title">Pad Kra Pao Moo</div><div class="tip-text">Holy basil stir-fry with minced pork — Bangkok's most beloved everyday dish. Order with a fried egg on top and rice.</div></div>
+      <div class="tip-card"><div class="tip-icon">🦀</div><div class="tip-title">Crab</div><div class="tip-text">Whole mud crab in claypot (Somsak), crab curry, crab omelette at Jai Fai, or steamed with garlic butter. Bangkok's best crab dishes are legendary — don't leave without trying one.</div></div>
+      <div class="tip-card"><div class="tip-icon">🦞</div><div class="tip-title">Seafood</div><div class="tip-text">Grilled river prawns, oyster omelettes, and BBQ shellfish at Chinatown and riverside spots like Nhong Rim Klong. Fresh, abundant and extraordinarily cheap compared to anywhere else.</div></div>
+      <div class="tip-card"><div class="tip-icon">🐷</div><div class="tip-title">Crispy Pork</div><div class="tip-text">Moo krob — shatteringly crispy roast pork belly served over rice with dark soy. Found at Chinatown roast pork stalls and the Michelin-starred Kuay Jup Mr Joe.</div></div>
+      <div class="tip-card"><div class="tip-icon">🥩</div><div class="tip-title">Beef Noodle Soup</div><div class="tip-text">Slow-braised beef brisket and tendon in a dark, intensely savoury broth. The Michelin-starred 26 Braised Beef is the place — a bowl that takes 12 hours to make.</div></div>
+      <div class="tip-card"><div class="tip-icon">🍚</div><div class="tip-title">Khao Pad</div><div class="tip-text">Thai fried rice — simple, fragrant and everywhere. The benchmark for any good Thai restaurant. Khao pad gai (chicken) is the classic order.</div></div>
+      <div class="tip-card"><div class="tip-icon">🟡</div><div class="tip-title">Kaeng Lueang</div><div class="tip-text">Southern yellow curry — turmeric-rich, pungent and deeply flavoured. Pairs perfectly with steamed jasmine rice.</div></div>
+      <div class="tip-card"><div class="tip-icon">🔴</div><div class="tip-title">Gaeng Daeng</div><div class="tip-text">Thai red curry — coconut milk, red chilli paste, kaffir lime leaves. Rich, warming and excellent with chicken or duck.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESSENTIALS -->
+<section id="essentials" style="background:var(--bg2)">
+  <div class="container">
+    <p class="section-eyebrow">Pack Smart</p>
+    <h2 class="section-title">Essential <em>Info</em></h2>
+    <p class="section-desc">7-Eleven buys, must-have apps, recommended stays and the best places to base yourself.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2rem" class="two-col">
+
+      <!-- 7-11 -->
+      <div>
+        <p class="section-eyebrow" style="margin-bottom:1rem">🏪 7-Eleven Buys</p>
+        <div style="display:flex;flex-direction:column;gap:0.5rem">
+          <div class="time-card" style="--card-accent:#d4a853;cursor:default">
+            <div class="time-card-icon">🧴</div>
+            <div class="time-card-body"><div class="time-card-name">Mizumi SPF 50+</div><div class="time-card-desc">Excellent broad-spectrum sunscreen available at every 7-Eleven. Bangkok sun is brutal — apply every morning.</div></div>
+          </div>
+          <div class="time-card" style="--card-accent:#d4a853;cursor:default">
+            <div class="time-card-icon">🌿</div>
+            <div class="time-card-body"><div class="time-card-name">Yadom / Hong Thai Inhaler</div><div class="time-card-desc">The iconic Thai herbal inhaler — clears sinuses, fights nausea and cuts through the street food smells. Carry one always.</div></div>
+          </div>
+          <div class="time-card" style="--card-accent:#2980b9;cursor:default">
+            <div class="time-card-icon">❄️</div>
+            <div class="time-card-body"><div class="time-card-name">Snake Brand Cooling Spray</div><div class="time-card-desc">Prickly heat cooling spray — instant relief in Bangkok's heat and humidity. Spray on neck and wrists throughout the day.</div></div>
+          </div>
+          <div class="time-card" style="--card-accent:#34d399;cursor:default">
+            <div class="time-card-icon">🧖</div>
+            <div class="time-card-body"><div class="time-card-name">Mizumi Cica Face Mask</div><div class="time-card-desc">Soothing centella face sheet mask — perfect after a long hot day of temple-hopping. Deeply cooling for irritated skin.</div></div>
+          </div>
+          <div class="time-card" style="--card-accent:#e87070;cursor:default">
+            <div class="time-card-icon">💊</div>
+            <div class="time-card-body"><div class="time-card-name">Flying Rabbit</div><div class="time-card-desc">Thai OTC remedy for food poisoning, heartburn and stomach upsets. Buy a packet before you start eating street food.</div><div class="time-card-tags"><span class="chip chip-crimson">Food Poisoning</span><span class="chip chip-gold">Heartburn</span></div></div>
+          </div>
+          <div class="time-card" style="--card-accent:#fb923c;cursor:default">
+            <div class="time-card-icon">🦟</div>
+            <div class="time-card-body"><div class="time-card-name">Mosquito Spray (Orange Brand)</div><div class="time-card-desc">The orange-labelled Thai mosquito repellent — effective and cheap. Essential for evening outdoor markets and canal tours.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apps -->
+      <div>
+        <p class="section-eyebrow" style="margin-bottom:1rem">📱 Essential Apps</p>
+        <div style="display:flex;flex-direction:column;gap:0.5rem">
+          <div class="time-card" style="--card-accent:#d4a853;cursor:default">
+            <div class="time-card-icon">🎟️</div>
+            <div class="time-card-body"><div class="time-card-name">Klook / GetYourGuide</div><div class="time-card-desc">Book tours, experiences, attraction tickets and skip-the-queue passes. Muay Thai, cooking classes, river cruises — all here.</div></div>
+          </div>
+          <div class="time-card" style="--card-accent:#34d399;cursor:default">
+            <div class="time-card-icon">🚗</div>
+            <div class="time-card-body"><div class="time-card-name">Grab / Bolt / InDrive</div><div class="time-card-desc">Southeast Asia's ride-hailing apps — fixed prices, no negotiation needed. Grab is the most reliable. Use for anything beyond BTS range.</div></div>
+          </div>
+          <div class="time-card" style="--card-accent:#fb923c;cursor:default">
+            <div class="time-card-icon">🍽️</div>
+            <div class="time-card-body"><div class="time-card-name">Hungryhub</div><div class="time-card-desc">Bangkok's app for discounted buffets and dining deals at premium restaurants. Huge savings at hotel restaurants and upscale buffets.</div><div class="time-card-tags"><span class="chip chip-gold">Buffet Deals</span></div></div>
+          </div>
+          <div class="time-card" style="--card-accent:#2980b9;cursor:default">
+            <div class="time-card-icon">🚂</div>
+            <div class="time-card-body"><div class="time-card-name">12Go Asia</div><div class="time-card-desc">Book buses, trains, ferries and transfers across Thailand and Southeast Asia. Essential if you're taking day trips to Ayutthaya or Pattaya.</div></div>
+          </div>
+          <div class="time-card" style="--card-accent:#a78bfa;cursor:default">
+            <div class="time-card-icon">🚇</div>
+            <div class="time-card-body"><div class="time-card-name">BKK Rail</div><div class="time-card-desc">Unofficial but excellent app for navigating Bangkok's BTS Skytrain, MRT and Airport Rail Link networks with live journey planning.</div></div>
+          </div>
+          <div class="time-card" style="--card-accent:#d4a853;cursor:default">
+            <div class="time-card-icon">🌐</div>
+            <div class="time-card-body"><div class="time-card-name">Google Translate</div><div class="time-card-desc">Download the Thai language pack for offline use. The camera translation feature is invaluable for menus — Thai menus rarely have English.</div><div class="time-card-tags"><span class="chip chip-gold">Download Offline</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stays -->
+      <div>
+        <p class="section-eyebrow" style="margin-bottom:1rem">🏨 Recommended Stays</p>
+        <div style="display:flex;flex-direction:column;gap:0.5rem">
+          <div class="time-card" style="--card-accent:#d4a853;cursor:default">
+            <div class="time-card-icon">🏢</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Somerset Ekamai</div>
+              <div class="time-card-desc">Serviced apartments in the vibrant Ekamai neighbourhood — great value, spacious rooms with kitchenettes, and walking distance to Thong Lo's bar and restaurant scene.</div>
+              <div class="time-card-tags"><span class="chip chip-gold">Ekamai</span><span class="chip chip-jade">Great Value</span></div>
+            </div>
+          </div>
+          <div class="time-card" style="--card-accent:#a78bfa;cursor:default">
+            <div class="time-card-icon">✨</div>
+            <div class="time-card-body">
+              <div class="time-card-name">Sukhothai Hotel</div>
+              <div class="time-card-desc">A timeless Bangkok luxury hotel — Sukhothai-era architecture, stunning gardens, a legendary pool and impeccable service. A genuine splurge worth making if the budget allows.</div>
+              <div class="time-card-tags"><span class="chip chip-crimson">Luxury</span><span class="chip chip-gold">Splurge Pick</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AREAS TO STAY -->
+<section id="stay" style="background:var(--bg)">
+  <div class="container">
+    <p class="section-eyebrow">Where to Base Yourself</p>
+    <h2 class="section-title">Areas <em>to Stay</em></h2>
+    <p class="section-desc">Bangkok has 50 districts — your experience changes dramatically depending on where you sleep. Here are the three areas that make the most sense for visitors.</p>
+
+    <div class="attractions-grid">
+
+      <div class="attr-card" style="border-color:rgba(212,168,83,0.35)">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(212,168,83,0.15)">🌆</div>
+          <div class="attr-card-meta">
+            <div class="attr-name">Sukhumvit</div>
+            <div class="attr-area">BTS: Nana → On Nut · Best Overall</div>
+          </div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">Bangkok's most popular area for tourists and expats — a long corridor stretching from Nana to On Nut along the BTS line. Every budget is covered, from backpacker hostels to five-star luxury. The lower sois (3–23) are busier and more central; upper sois (39–63, Thong Lo and Ekkamai) are quieter and more residential with excellent cafés and restaurants.</p>
+          <div class="attr-footer">
+            <div class="time-card-tags">
+              <span class="chip chip-gold">Best Transport</span>
+              <span class="chip chip-jade">All Budgets</span>
+              <span class="chip chip-sky">Nightlife + Food</span>
+            </div>
+          </div>
+          <div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.4rem">
+            <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.25rem">Highlights</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🛍️ Terminal 21, EmSphere, EmQuartier, Emporium</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🍜 Best restaurant density in the city</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🌿 Benjakitti Forest Park nearby</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🚇 BTS + MRT interchange at Asok</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🏨 Picks: Somerset Ekamai (mid), JW Marriott (luxury)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(41,128,185,0.15)">🏬</div>
+          <div class="attr-card-meta">
+            <div class="attr-name">Siam</div>
+            <div class="attr-area">BTS: Siam · Best for Shopping</div>
+          </div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">The commercial heart of Bangkok — the Siam BTS station is where the two Skytrain lines meet, making it the most connected point in the city. Five major malls within walking distance, plus excellent mid-range hotels. More central for sightseeing than Sukhumvit, though slightly less character-rich at street level.</p>
+          <div class="attr-footer">
+            <div class="time-card-tags">
+              <span class="chip chip-sky">Most Connected</span>
+              <span class="chip chip-gold">Mall Heaven</span>
+              <span class="chip chip-jade">Mid-Range</span>
+            </div>
+          </div>
+          <div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.4rem">
+            <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.25rem">Highlights</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🛍️ Siam Paragon, Central World, MBK, Siam Square</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🚇 BTS interchange — go anywhere in minutes</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🏛️ Easy reach to Grand Palace, Wat Arun</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🌙 Quieter at night than Sukhumvit</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🏨 Picks: Novotel Bangkok on Siam Square (mid-luxury)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attr-card">
+        <div class="attr-card-header">
+          <div class="attr-icon-wrap" style="background:rgba(192,57,43,0.12)">🎒</div>
+          <div class="attr-card-meta">
+            <div class="attr-name">Banglamphu — Khao San Road</div>
+            <div class="attr-area">Near Grand Palace · Best for Budget</div>
+          </div>
+        </div>
+        <div class="attr-card-body">
+          <p class="attr-desc">The classic backpacker neighbourhood — budget hostels, guesthouses and small hotels at rock-bottom prices. Walking distance to the Grand Palace, Wat Arun, Wat Pho and the Golden Mount. Less connected to the BTS (nearest station is a bus or taxi away), but the old-town atmosphere and proximity to the major temples make it unbeatable for first-timers on a tight schedule.</p>
+          <div class="attr-footer">
+            <div class="time-card-tags">
+              <span class="chip chip-crimson">Budget Friendly</span>
+              <span class="chip chip-gold">Temple District</span>
+              <span class="chip chip-jade">Old Town Charm</span>
+            </div>
+          </div>
+          <div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.4rem">
+            <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.25rem">Highlights</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🛕 Grand Palace, Wat Pho, Wat Arun all walkable</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🎒 Khao San Road for nightlife and street food</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">⛵ Chao Phraya ferry at your doorstep</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">⚠️ No direct BTS — use taxis or ferry</div>
+            <div style="font-size:0.8rem;color:var(--text-dim)">🏨 Picks: NapPark Hostel (budget), Bhuthorn (boutique)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Neighbourhood comparison -->
+    <div style="margin-top:2.5rem;background:var(--surface);border:1px solid var(--border-dim);border-radius:1rem;overflow:hidden">
+      <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--border-dim);display:flex;align-items:center;gap:0.75rem">
+        <span style="font-size:1.2rem">📊</span>
+        <span style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700">Quick Comparison</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:0.82rem">
+          <thead>
+            <tr style="background:var(--bg3)">
+              <th style="padding:0.75rem 1.25rem;text-align:left;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);font-weight:400">Area</th>
+              <th style="padding:0.75rem 1rem;text-align:center;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);font-weight:400">Budget</th>
+              <th style="padding:0.75rem 1rem;text-align:center;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);font-weight:400">Transport</th>
+              <th style="padding:0.75rem 1rem;text-align:center;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);font-weight:400">Temples</th>
+              <th style="padding:0.75rem 1rem;text-align:center;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);font-weight:400">Nightlife</th>
+              <th style="padding:0.75rem 1rem;text-align:center;font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);font-weight:400">Shopping</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-top:1px solid var(--border-dim)">
+              <td style="padding:0.85rem 1.25rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold)">Sukhumvit</td>
+              <td style="padding:0.85rem 1rem;text-align:center;color:var(--text-dim)">฿฿–฿฿฿</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐⭐⭐</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐⭐⭐</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐⭐⭐</td>
+            </tr>
+            <tr style="border-top:1px solid var(--border-dim);background:var(--bg3)">
+              <td style="padding:0.85rem 1.25rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--text)">Siam</td>
+              <td style="padding:0.85rem 1rem;text-align:center;color:var(--text-dim)">฿฿–฿฿฿</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐⭐⭐</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐⭐</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐⭐⭐</td>
+            </tr>
+            <tr style="border-top:1px solid var(--border-dim)">
+              <td style="padding:0.85rem 1.25rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--text)">Banglamphu</td>
+              <td style="padding:0.85rem 1rem;text-align:center;color:var(--text-dim)">฿–฿฿</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐⭐⭐</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐⭐⭐</td>
+              <td style="padding:0.85rem 1rem;text-align:center">⭐⭐</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 7-DAY ITINERARY -->
+<section id="itinerary" style="background:var(--bg2)">
+  <div class="container">
+    <p class="section-eyebrow">Tue Arrival → Sun Midnight</p>
+    <h2 class="section-title">Your <em>7-Day</em> Bangkok Itinerary</h2>
+    <p class="section-desc">Optimised by location clusters and time of day — so you spend time exploring, not commuting. Each day is built around a geographical zone.</p>
+
+    <!-- WHERE TO STAY RECOMMENDATION -->
+    <div style="background:var(--surface);border:1px solid rgba(212,168,83,0.4);border-radius:1rem;padding:1.5rem 1.75rem;margin-bottom:3rem;display:flex;gap:1.25rem;align-items:flex-start">
+      <div style="font-size:2rem;flex-shrink:0;line-height:1;padding-top:0.15rem">🏨</div>
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem">Recommended Base</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.5rem">Stay in <em style="color:var(--gold)">Asok / Nana — Sukhumvit Sois 3–21</em></div>
+        <p style="font-size:0.875rem;color:var(--text-dim);line-height:1.65;max-width:680px">This is the single best base for this itinerary. The Asok BTS/MRT interchange puts the entire city within 20 minutes — the airport rail link is one stop away at Phaya Thai (via a short taxi), Siam is 3 stops west, the old town is reachable by MRT, and the Sukhumvit restaurant strip is your evening backyard. Budget picks (ibis, Citadines), mid-range (Marriott Sukhumvit, Novotel Sukhumvit) and luxury (JW Marriott, Grande Centre Point) are all here. <strong style="color:var(--text)">Somerset Ekamai</strong> (soi 63) is excellent if you prefer a quieter, more local feel with easy BTS access.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.85rem">
+          <span class="chip chip-gold">BTS + MRT Interchange</span>
+          <span class="chip chip-jade">Airport Rail 1 Stop Away</span>
+          <span class="chip chip-sky">Central for All Zones</span>
+          <span class="chip chip-crimson">Best Restaurant Strip</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY TABS -->
+    <div id="itin-tabs" style="display:flex;gap:0;border:1px solid var(--border);border-radius:0.5rem;overflow:hidden;margin-bottom:2rem;background:var(--surface)">
+      <button class="itin-tab-btn active" onclick="showDay(0)">Tue</button>
+      <button class="itin-tab-btn" onclick="showDay(1)">Wed</button>
+      <button class="itin-tab-btn" onclick="showDay(2)">Thu</button>
+      <button class="itin-tab-btn" onclick="showDay(3)">Fri</button>
+      <button class="itin-tab-btn" onclick="showDay(4)">Sat</button>
+      <button class="itin-tab-btn" onclick="showDay(5)">Sun</button>
+    </div>
+
+    <div id="itin-panels">
+
+      <!-- TUE: ARRIVAL -->
+      <div class="itin-panel active">
+        <div class="itin-day-header">
+          <div>
+            <div class="itin-day-label">Day 1 · Tuesday</div>
+            <div class="itin-day-title">Arrival &amp; <em>Settle In</em></div>
+          </div>
+          <div class="itin-zone-badge" style="background:rgba(41,128,185,0.12);border-color:rgba(41,128,185,0.3);color:#6db3e0">✈️ Airport → Asok / Nana</div>
+        </div>
+        <div class="itin-note">You're arriving in the afternoon — don't try to cram anything in. Get to the hotel, shower, decompress, and do one easy thing nearby. Bangkok rewards those who start slow.</div>
+        <div class="itin-timeline">
+
+          <div class="itin-block">
+            <div class="itin-time">15:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">✈️</div>
+              <div class="itin-body">
+                <div class="itin-name">Land & Transfer to Hotel</div>
+                <div class="itin-desc">From Suvarnabhumi, take the Airport Rail Link to Phaya Thai (30 min, ฿45), then BTS to Asok or Nana. Or grab Bolt/Grab directly — ฿350–500, ~45 mins without traffic. Check in, freshen up.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">Airport Rail Link</span><span class="chip chip-jade">฿45</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">17:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🛍️</div>
+              <div class="itin-body">
+                <div class="itin-name">Terminal 21 — First Impressions</div>
+                <div class="itin-desc">Walk to Terminal 21 (directly connected to Asok BTS). Browse the world-city themed floors, grab a SIM card from AIS or DTAC on the lower floors, and pick up any essentials. The food court in the basement is outstanding value.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Get SIM Card Here</span><span class="chip chip-jade">2 min walk</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">19:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🍜</div>
+              <div class="itin-body">
+                <div class="itin-name">Dinner on Sukhumvit</div>
+                <div class="itin-desc">Walk Soi 11 or Soi 23 for your first Bangkok meal. Try Pranakorn Noodle for small bowls (order 4–5), or head to a local Thai spot and order pad kra pao moo with a fried egg. Low effort, high reward.</div>
+                <div class="time-card-tags"><span class="chip chip-crimson">Keep It Simple</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">21:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🌙</div>
+              <div class="itin-body">
+                <div class="itin-name">Early Night — Rest Up</div>
+                <div class="itin-desc">Bangkok heat takes adjustment. Get to bed early. Tomorrow is your biggest temple day and you'll want to be at the Grand Palace gates before 9am.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">Big day tomorrow</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- WED: OLD TOWN + CHINATOWN -->
+      <div class="itin-panel">
+        <div class="itin-day-header">
+          <div>
+            <div class="itin-day-label">Day 2 · Wednesday</div>
+            <div class="itin-day-title">Temples, River &amp; <em>Chinatown</em></div>
+          </div>
+          <div class="itin-zone-badge" style="background:rgba(212,168,83,0.1);border-color:rgba(212,168,83,0.35);color:#d4a853">🛕 Old Town · Rattanakosin · Yaowarat</div>
+        </div>
+        <div class="itin-note">All of today is in western Bangkok — one BTS/MRT journey from your hotel, then everything is on foot or a ฿15 ferry. The temples cluster perfectly: Grand Palace → Wat Pho (5-min walk) → Wat Arun (short ferry). Finish east in Chinatown for dinner.</div>
+        <div class="itin-timeline">
+
+          <div class="itin-block">
+            <div class="itin-time">07:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🚇</div>
+              <div class="itin-body">
+                <div class="itin-name">Leave Early — Beat the Heat & Crowds</div>
+                <div class="itin-desc">Take MRT to Sanam Chai (Blue Line, 5 stops from Sukhumvit). Walk 8 mins to the Grand Palace entrance. Being there before 8:30am is the difference between a magical experience and a sweaty queue.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">MRT Blue Line</span><span class="chip chip-crimson">Dress Code: Cover shoulders + knees</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">08:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🛕</div>
+              <div class="itin-body">
+                <div class="itin-name">Grand Palace &amp; Wat Phra Kaew</div>
+                <div class="itin-desc">Allow 90–120 mins. The Emerald Buddha, golden spires, demon guardians and painted murals of the Ramayana epic. Staggering even if you've seen photos. Walk 5 mins south to Wat Pho afterwards — the giant reclining gold Buddha is extraordinary up close.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Must-See</span><span class="chip chip-jade">Then Wat Pho: 5 min walk</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">11:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">⛵</div>
+              <div class="itin-body">
+                <div class="itin-name">Ferry to Wat Arun</div>
+                <div class="itin-desc">Walk from Wat Pho to Tha Tien pier (3 mins). Take the cross-river ferry for ฿5. Climb the central prang of Wat Arun — steep and thrilling — for sweeping river views. Then ferry back and view Wat Arun at distance from the Wat Pho pier: the best angle for photos.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">฿5 Ferry</span><span class="chip chip-gold">Best Angle: From Opposite Bank</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">13:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🎨</div>
+              <div class="itin-body">
+                <div class="itin-name">Talat Noi &amp; Song Wat Road</div>
+                <div class="itin-desc">Grab a tuk-tuk east to Talat Noi (~10 mins). Wander the mural-covered alleyways, stumble into shrine courtyards and find the legendary 32 Bar (a chocolate bar hidden inside an old shophouse). Walk Song Wat Road for the creative district warehouses and a specialty coffee.</div>
+                <div class="time-card-tags"><span class="chip chip-jade">32 Bar — Don't Miss</span><span class="chip chip-crimson">🛺 Tuk-tuk</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">15:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">☕</div>
+              <div class="itin-body">
+                <div class="itin-name">Rest & Coffee Break</div>
+                <div class="itin-desc">Find a café in the Talat Noi or Charoen Krung area and rest through the hottest part of the day (3–5pm). Bangkok's temples drain you — this break will make or break your evening energy.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">18:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🏮</div>
+              <div class="itin-body">
+                <div class="itin-name">Chinatown (Yaowarat) — Street Food Dinner</div>
+                <div class="itin-desc">Walk or tuk-tuk to Yaowarat Road as the neon signs flick on. The best street food in Bangkok comes to life here after dark — oyster omelettes, BBQ seafood on the pavement, roast duck, crispy pork, and the famous Kor Panit sticky rice. Eat everything. Budget ฿200–400pp.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Oyster Omelette</span><span class="chip chip-crimson">Crispy Pork</span><span class="chip chip-jade">Mango Sticky Rice</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- THU: SILOM + ROOFTOPS -->
+      <div class="itin-panel">
+        <div class="itin-day-header">
+          <div>
+            <div class="itin-day-label">Day 3 · Thursday</div>
+            <div class="itin-day-title">Skyline, Rooftops &amp; <em>Riverside</em></div>
+          </div>
+          <div class="itin-zone-badge" style="background:rgba(34,160,122,0.1);border-color:rgba(34,160,122,0.3);color:#34d399">🌆 Lumphini · Silom · Sathorn · Riverside</div>
+        </div>
+        <div class="itin-note">Today stays in the south — Lumphini Park in the morning cool, the Mahanakhon skywalk in the afternoon, then Lebua or Tichuca for sunset cocktails. All within a short BTS ride of each other. One of the most varied and satisfying days.</div>
+        <div class="itin-timeline">
+
+          <div class="itin-block">
+            <div class="itin-time">07:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🌳</div>
+              <div class="itin-body">
+                <div class="itin-name">Lumpini Park — Morning Walk</div>
+                <div class="itin-desc">BTS to Sala Daeng then walk into Lumpini Park before the heat hits. Watch Bangkok wake up — locals doing tai chi, giant water monitor lizards basking on the lake bank, paddleboats drifting. Free entry. Exit by 9:30am before it gets hot.</div>
+                <div class="time-card-tags"><span class="chip chip-jade">Free · Water Monitors</span><span class="chip chip-sky">BTS Sala Daeng</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">10:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🍽️</div>
+              <div class="itin-body">
+                <div class="itin-name">Breakfast &amp; The Golden Mount</div>
+                <div class="itin-desc">Take the MRT to Sam Yot and walk to the Golden Mount (Wat Saket). Climb the spiral staircase to the golden chedi at the top for sweeping rooftop views of old Bangkok — far fewer tourists than the Grand Palace and genuinely beautiful.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Hidden Gem Views</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">13:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🍜</div>
+              <div class="itin-body">
+                <div class="itin-name">Michelin Lunch — 26 Braised Beef or Jai Fai</div>
+                <div class="itin-desc">Head to 26 Braised Beef (Samyan area, MRT Samyan) for the Michelin-starred beef noodle soup — slow-braised 12-hour broth. Or if you pre-booked Jai Fai, this is a good slot. Both are near the MRT Blue Line.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Michelin ⭐</span><span class="chip chip-crimson">Book Jai Fai Ahead</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">15:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🏙️</div>
+              <div class="itin-body">
+                <div class="itin-name">Mahanakhon Skywalk</div>
+                <div class="itin-desc">BTS to Chong Nonsi (1 stop from Sala Daeng). King Power Mahanakhon is a 5-min walk. Book the glass-floor skywalk at 314m ahead online. The i-tilt experience — where you lean out at an angle over the city — is genuinely vertiginous. Allow 90 mins.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">Book Online</span><span class="chip chip-crimson">314m High</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">18:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🍸</div>
+              <div class="itin-body">
+                <div class="itin-name">Sunset Cocktails — Lebua Sky Bar or Tichuca</div>
+                <div class="itin-desc">For a blowout: Lebua Sky Bar (BTS Saphan Taksin, 10-min walk) — dress up, smart casual required. For something more relaxed but equally stunning: Tichuca Rooftop on Thong Lo — jungle-draped and breathtaking. Either way, go for the sunset window (6:30–8pm).</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Smart Casual for Lebua</span><span class="chip chip-jade">Tichuca: No Dress Code</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FRI: SIAM + EM DISTRICT + CANAL -->
+      <div class="itin-panel">
+        <div class="itin-day-header">
+          <div>
+            <div class="itin-day-label">Day 4 · Friday</div>
+            <div class="itin-day-title">Canal, Flower Market &amp; <em>Siam</em></div>
+          </div>
+          <div class="itin-zone-badge" style="background:rgba(161,139,250,0.1);border-color:rgba(161,139,250,0.3);color:#a78bfa">🚤 Canals → ICP → Siam → EM District</div>
+        </div>
+        <div class="itin-note">Start very early at the flower market, take a canal tour through old Bangkok, then spend the afternoon in the Siam and EM District mall corridor — all connected by BTS. Finish with dinner in Thong Lo or Ekkamai.</div>
+        <div class="itin-timeline">
+
+          <div class="itin-block">
+            <div class="itin-time">05:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🌸</div>
+              <div class="itin-body">
+                <div class="itin-name">ICP Flower Market — Pak Khlong Talat</div>
+                <div class="itin-desc">Bangkok's famous 24-hour flower market is most magical between 5–7am when wholesale traders flood in. Mountains of marigolds, lotus, orchids and jasmine garlands. Take a Grab there. The Floral Café next door opens early — perfect for coffee surrounded by blooms.</div>
+                <div class="time-card-tags"><span class="chip chip-jade">5am is Best</span><span class="chip chip-gold">Floral Café Next Door</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">07:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🚤</div>
+              <div class="itin-body">
+                <div class="itin-name">Longtail Canal Tour</div>
+                <div class="itin-desc">Hire a longtail boat from Tha Chang pier or the Chao Phraya for a 1-hour private canal tour (~฿1,500–2,000). See Bangkok from its khlongs — wooden stilt houses, Buddhist monks receiving alms by boat, hidden temples and a city that's barely changed in 100 years.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">~฿1,500 private</span><span class="chip chip-crimson">Negotiate Before Boarding</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">10:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🏬</div>
+              <div class="itin-body">
+                <div class="itin-name">Central Embassy — Open House</div>
+                <div class="itin-desc">BTS to Phloen Chit. Head to Central Embassy's Open House on the top floor — Bangkok's most beautiful bookstore with food stalls, a rooftop terrace, and sweeping Sukhumvit views. Browse, eat, and escape the midday heat in style.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Open House Bookstore</span><span class="chip chip-jade">Rooftop Views</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">13:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🛍️</div>
+              <div class="itin-body">
+                <div class="itin-name">EM District — EmSphere &amp; EmQuartier</div>
+                <div class="itin-desc">BTS to Phrom Phong. EmQuartier's waterfall spiral escalator and HeliX rooftop restaurant circuit are great for a slow afternoon. EmSphere next door has the Bangkok DJI store and better F&B. Browse both, then grab a late lunch or early dinner on the Helix rooftop.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">DJI Store: EmSphere</span><span class="chip chip-gold">Helix Rooftop Lunch</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">19:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🥊</div>
+              <div class="itin-body">
+                <div class="itin-name">Rajadamnern Stadium — Muay Thai Night</div>
+                <div class="itin-desc">Friday fights at Rajadamnern are among the best in Bangkok. Take a Grab from Sukhumvit (~20 mins). Buy ringside tickets on Klook in advance (฿2,000–3,000). Bouts start at 6pm, peak fights at 8–10pm. The crowd energy is electric — a proper Bangkok night.</div>
+                <div class="time-card-tags"><span class="chip chip-crimson">Book on Klook</span><span class="chip chip-gold">Ringside: ฿2,500</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SAT: CHATUCHAK + ICONSIAM + ASIATIQUE -->
+      <div class="itin-panel">
+        <div class="itin-day-header">
+          <div>
+            <div class="itin-day-label">Day 5 · Saturday</div>
+            <div class="itin-day-title">Chatuchak, ICONSIAM &amp; <em>Asiatique</em></div>
+          </div>
+          <div class="itin-zone-badge" style="background:rgba(248,114,182,0.1);border-color:rgba(248,114,182,0.3);color:#f472b6">🛒 North → Riverside South Arc</div>
+        </div>
+        <div class="itin-note">Saturday unlocks Chatuchak — go early before the crowds and heat destroy it. Then ferry south to ICONSIAM in the afternoon. Asiatique in the evening is right next door by river taxi. A perfect north-to-south arc along the Chao Phraya.</div>
+        <div class="itin-timeline">
+
+          <div class="itin-block">
+            <div class="itin-time">08:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🛒</div>
+              <div class="itin-body">
+                <div class="itin-name">Chatuchak Weekend Market</div>
+                <div class="itin-desc">BTS to Mo Chit. Enter as it opens at 8am — the heat and crowds make anything after 11am miserable. Vintage clothes, antiques, ceramics, street food, plants and art. Map the sections beforehand (Section 2–4 for vintage, Section 26 for art). Budget 2.5–3 hours.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Go by 8am</span><span class="chip chip-crimson">Leave by 11am</span><span class="chip chip-jade">15,000 Stalls</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">11:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">❄️</div>
+              <div class="itin-body">
+                <div class="itin-name">Cool Down — Mall or Café Break</div>
+                <div class="itin-desc">BTS south to Central World or Siam. Grab lunch in the food court, cool off in the air conditioning and recharge for the afternoon. The Siam Paragon food hall is excellent. Dusit Central Park's Parkside Food Hall (฿฿, Michelin-chef eats) is worth the detour.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">Dusit Food Hall: Michelin Eats</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">14:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🏬</div>
+              <div class="itin-body">
+                <div class="itin-name">ICONSIAM — SookSiam &amp; Riverside</div>
+                <div class="itin-desc">Take the BTS to Saphan Taksin then the free ICONSIAM shuttle boat (5 mins). Head straight to SookSiam on the ground floor — an indoor floating market representing all 77 Thai provinces. Buy snacks, local crafts, and regional foods you won't find elsewhere. Walk the riverside terrace for Chao Phraya views.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Free Shuttle from Saphan Taksin</span><span class="chip chip-jade">SookSiam: All 77 Provinces</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">17:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🌅</div>
+              <div class="itin-body">
+                <div class="itin-name">Wat Arun Sunset from the Riverside</div>
+                <div class="itin-desc">Walk the ICONSIAM riverside promenade south toward the ferry pier and watch Wat Arun turn gold at sunset. This view — from across the river — is better than being inside the temple. A free, perfect Bangkok moment.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">Best Wat Arun View</span><span class="chip chip-gold">Free</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">19:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🎡</div>
+              <div class="itin-body">
+                <div class="itin-name">Asiatique RiverFront — Evening</div>
+                <div class="itin-desc">Take the river taxi from ICONSIAM pier south to Asiatique (or Grab, ~10 mins). The Bangkok Flyer Ferris wheel is lit up at night. Eat dinner at one of the riverside restaurants, browse the market stalls and consider the Muay Thai show or Calypso cabaret inside.</div>
+                <div class="time-card-tags"><span class="chip chip-crimson">Bangkok Flyer</span><span class="chip chip-gold">Riverside Dining</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SUN: DAY TRIP + NIGHT MARKET + DEPARTURE -->
+      <div class="itin-panel">
+        <div class="itin-day-header">
+          <div>
+            <div class="itin-day-label">Day 6 · Sunday → Midnight Departure</div>
+            <div class="itin-day-title">Day Trip, Night Market &amp; <em>Last Bites</em></div>
+          </div>
+          <div class="itin-zone-badge" style="background:rgba(192,57,43,0.1);border-color:rgba(192,57,43,0.3);color:#e87070">🐘 Samut Prakan → On Nut → Airport</div>
+        </div>
+        <div class="itin-note">Your flight leaves Sunday midnight — so you have the whole day. Use it for the Samut Prakan day trip (Erawan Museum + Ancient City), which is southeast toward the airport anyway, making the route efficient. Back for the Srinagarindra Night Market (On Nut — also southeast), then airport.</div>
+        <div class="itin-timeline">
+
+          <div class="itin-block">
+            <div class="itin-time">08:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🐘</div>
+              <div class="itin-body">
+                <div class="itin-name">Erawan Museum — Giant 3-Headed Elephant</div>
+                <div class="itin-desc">Grab from your hotel to Erawan Museum in Samut Prakan (~40 mins, ฿300–400). Arrive early before tour buses. The three-headed elephant housing cosmological art across three floors is unlike anything else. Spend 90 mins including the garden — don't skip the garden.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">+ Garden Tour</span><span class="chip chip-jade">Go Early</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">10:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">🏯</div>
+              <div class="itin-body">
+                <div class="itin-name">Ancient City (Mueang Boran)</div>
+                <div class="itin-desc">A Grab ride from Erawan (~15 mins). Rent a bicycle or golf cart at the entrance and spend 2–3 hours exploring the 200-acre open-air park where Thailand's greatest temples are recreated at near full scale. Genuinely awe-inspiring and almost always uncrowded. This is one of Bangkok's most underrated experiences.</div>
+                <div class="time-card-tags"><span class="chip chip-crimson">Rent Bicycle Inside</span><span class="chip chip-gold">2–3 Hours</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">14:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🏨</div>
+              <div class="itin-body">
+                <div class="itin-name">Return to Hotel — Rest, Pack, Check Out</div>
+                <div class="itin-desc">Grab back to your hotel (~40 mins). Check out and store luggage with the concierge. Freshen up. You have a midnight flight so no rush — but pack now so the evening is completely free.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">Store Bags with Concierge</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">17:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🚗</div>
+              <div class="itin-body">
+                <div class="itin-name">Srinagarindra Night Market</div>
+                <div class="itin-desc">BTS to On Nut then Grab to Srinagarindra (~10 mins). Bangkok's most atmospheric night market — vintage cars, retro neon signs, antiques and old-school Thai memorabilia. Opens at 5pm. Photography heaven. Grab dinner from the food stalls here.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Best Night Market</span><span class="chip chip-crimson">📸 Bring Your Camera</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">20:00</div>
+            <div class="itin-card">
+              <div class="itin-icon">🥭</div>
+              <div class="itin-body">
+                <div class="itin-name">Last Meal — Mae Varee Mango Sticky Rice</div>
+                <div class="itin-desc">Take BTS from On Nut to Thong Lo (4 stops). Mae Varee on Soi 55/Thong Lo is your final Bangkok meal — the definitive mango sticky rice. Also close by: Somsak Claypot Crab or Go-Ang's Hainanese Chicken Rice for a proper final dinner before departure.</div>
+                <div class="time-card-tags"><span class="chip chip-gold">Mae Varee: Thong Lo Soi 55</span><span class="chip chip-jade">Last Bangkok Meal</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="itin-block">
+            <div class="itin-time">21:30</div>
+            <div class="itin-card">
+              <div class="itin-icon">✈️</div>
+              <div class="itin-body">
+                <div class="itin-name">Head to Airport</div>
+                <div class="itin-desc">Grab from Thong Lo to Suvarnabhumi (~35–50 mins depending on traffic). For midnight flight, aim to be at the airport by 9:30–10pm. Collect luggage from hotel first if needed. The Airport Rail Link from Phaya Thai is also good if traffic is heavy — 30 mins, ฿45, runs until midnight.</div>
+                <div class="time-card-tags"><span class="chip chip-sky">Airport Rail: Phaya Thai → Suvarnabhumi</span><span class="chip chip-crimson">Arrive 2–3hrs Early</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- end itin-panels -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">สวัสดี Bangkok</div>
+  <p class="footer-sub">May your trip be filled with temples, tuk tuks, mango sticky rice, and unexpected adventures.</p>
+  <p class="footer-sources">Personal travel notes · Bangkok 2025–2026</p>
+</footer>
+
+<script>
+  // 7-Day itinerary tabs
+  function showDay(n) {
+    document.querySelectorAll('.itin-tab-btn').forEach((b, i) => b.classList.toggle('active', i === n));
+    document.querySelectorAll('.itin-panel').forEach((p, i) => p.classList.toggle('active', i === n));
+  }
+
+  // Scroll reveal
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06 });
+
+  document.querySelectorAll('.attr-card, .mall-card, .tip-card, .time-card').forEach(el => {
+    el.classList.add('reveal');
+    revealObserver.observe(el);
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+  }, { passive: true });
+</script>
+</body>
+</html>
